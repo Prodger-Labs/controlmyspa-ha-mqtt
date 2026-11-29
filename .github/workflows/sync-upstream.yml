@@ -6,6 +6,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -78,5 +79,13 @@ jobs:
             --body "Automated monthly pull from mikakoivisto/controlmyspa-ha-mqtt, with the add-on version bumped to $NEXT_VERSION so the Supervisor rebuilds. Review before merging, because our local fix (useCelsius in lib/spa.js) could conflict with or be superseded by upstream changes." \
             --base master \
             --head "$BRANCH"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The branch was pushed with GITHUB_TOKEN, which starts no push run, so the required `ci` check would never
+      # report and the sync pull request would sit blocked. A workflow_dispatch is the one event GITHUB_TOKEN may start.
+      - name: Run the checks on the sync branch
+        if: steps.check.outputs.has_changes == 'true'
+        run: gh workflow run container.yml --ref "$BRANCH"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
