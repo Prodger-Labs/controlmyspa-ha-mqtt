@@ -1,6 +1,6 @@
 {
   "name": "renovate-replacement-fixture",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Temporary. Proves a Renovate replacement PR survives a second pass. Removed straight after.",
   "devDependencies": {
