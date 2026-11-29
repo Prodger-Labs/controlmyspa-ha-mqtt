@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "lib/controlmyspajs is vendored from upstream. The Dockerfile installs the root package.json only and never this one, so its dependencies are not used: axios and every other module resolves from the root node_modules. Bumps to it (eslint-plugin-n, axios 0.x) cannot be tested by the container build and change nothing that ships. They sat as stuck pull requests (#16, #19). The root package.json and package-lock.json stay in scope."
+  ],
+  "packageRules": [
+    {
+      "description": "Ignore the vendored library's own package.json.",
+      "matchFileNames": ["lib/controlmyspajs/package.json"],
+      "enabled": false
+    }
+  ]
+}
