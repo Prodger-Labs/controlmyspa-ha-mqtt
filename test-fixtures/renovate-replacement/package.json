@@ -4,6 +4,6 @@
   "private": true,
   "description": "Temporary. Proves a Renovate replacement PR survives a second pass. Removed straight after.",
   "devDependencies": {
-    "eslint-plugin-node": "^11.1.0"
+    "eslint-plugin-n": "^14.0.0"
   }
 }
