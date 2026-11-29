@@ -1,6 +1,12 @@
 name: Build container
 
-on: push
+# `ci` is the one check the org requires here (ruleset "Require ci (repos with their own CI)", set by the
+# own-ci property that homelab-infra's daily job gives a repo with a job named ci). It needs every real part, so
+# a red part can no longer merge. workflow_dispatch is there for sync-upstream.yml: its branch is pushed with
+# GITHUB_TOKEN, which starts no push run, so it dispatches this workflow on the branch and the checks report.
+on:
+  push:
+  workflow_dispatch: {}
 
 jobs:
   build-container:
@@ -27,3 +33,18 @@ jobs:
         severity: CRITICAL
         ignore-unfixed: true
         exit-code: '1'
+
+  # THE REQUIRED CHECK. Branch protection reads this job's own name and result and never the parts', so `needs`
+  # plus `if: always()` is what makes a failed or skipped part fail this job. alls-green is red on a failed,
+  # cancelled or skipped part.
+  ci:
+    name: ci
+    needs: [build-container]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+    - name: Fail unless every part passed
+      uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+      with:
+        jobs: ${{ toJSON(needs) }}
