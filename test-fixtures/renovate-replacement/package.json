@@ -1,0 +1,9 @@
+{
+  "name": "renovate-replacement-fixture",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Temporary. Proves a Renovate replacement PR survives a second pass. Removed straight after.",
+  "devDependencies": {
+    "eslint-plugin-node": "^11.1.0"
+  }
+}
