@@ -4,7 +4,7 @@
     "axios": "^1.18.0",
     "debug": "^4.3.4",
     "events": "^3.3.0",
-    "mqtt": "^4.2.8"
+    "mqtt": "^5.0.0"
   },
   "overrides": {
     "brace-expansion": "^5.0.0",
